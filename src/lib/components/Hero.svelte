@@ -23,13 +23,17 @@
 		></div>
 
 		<!-- Orbiting Particles -->
-		<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden sm:block">
+		<div
+			class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden sm:block"
+		>
 			<div
 				class="h-2 w-2 rounded-full bg-orion-400/50"
 				style="animation: orbit 12s linear infinite;"
 			></div>
 		</div>
-		<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden sm:block">
+		<div
+			class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden sm:block"
+		>
 			<div
 				class="h-1.5 w-1.5 rounded-full bg-orion-300/40"
 				style="animation: orbit 18s linear infinite reverse;"
@@ -45,14 +49,6 @@
 
 	<!-- Content Container -->
 	<div class="relative z-10 mx-auto max-w-4xl text-center">
-		<!-- Store Badge -->
-		<div
-			class="mb-6 inline-flex items-center gap-2 rounded-full border border-orion-500/30 bg-orion-500/10 px-4 py-1.5 text-xs font-semibold text-orion-300 backdrop-blur-md animate-slide-up"
-		>
-			<span class="flex h-2 w-2 rounded-full bg-orion-400 animate-ping"></span>
-			<span>Tecnología y Accesorios Premium</span>
-		</div>
-
 		<!-- Main Headline -->
 		<h1
 			class="font-display text-shadow-glow mb-4 text-4xl leading-tight font-black tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl animate-slide-up"
@@ -92,7 +88,9 @@
 				<span
 					class="absolute inset-0 bg-linear-to-r from-orion-400 to-orion-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
 				></span>
-				<i class="fa-brands fa-whatsapp relative z-10 text-xl text-green-300"></i>
+				<i
+					class="fa-brands fa-whatsapp relative z-10 text-xl text-green-300"
+				></i>
 				<span class="relative z-10">{hero.cta}</span>
 			</a>
 
@@ -106,29 +104,6 @@
 				></i>
 			</a>
 		</div>
-
-		<!-- Quick Key Highlights Bar -->
-		<div
-			class="mt-12 grid grid-cols-2 gap-3 border-t border-white/5 pt-8 sm:grid-cols-4 sm:gap-4 sm:pt-10 animate-fade-in"
-			style="animation-delay: 0.6s;"
-		>
-			<div class="flex items-center justify-center gap-2 text-gray-400">
-				<i class="fa-solid fa-truck-fast text-xs text-orion-400 sm:text-sm"></i>
-				<span class="text-xs font-medium text-gray-300">Envío Gratis</span>
-			</div>
-			<div class="flex items-center justify-center gap-2 text-gray-400">
-				<i class="fa-solid fa-shield-halved text-xs text-orion-400 sm:text-sm"></i>
-				<span class="text-xs font-medium text-gray-300">Garantía Real</span>
-			</div>
-			<div class="flex items-center justify-center gap-2 text-gray-400">
-				<i class="fa-solid fa-star text-xs text-orion-400 sm:text-sm"></i>
-				<span class="text-xs font-medium text-gray-300">Puntos & Sorteos</span>
-			</div>
-			<div class="flex items-center justify-center gap-2 text-gray-400">
-				<i class="fa-solid fa-bolt text-xs text-orion-400 sm:text-sm"></i>
-				<span class="text-xs font-medium text-gray-300">Entrega Rápida</span>
-			</div>
-		</div>
 	</div>
 
 	<!-- Scroll Down Indicator (Desktop) -->
@@ -141,7 +116,9 @@
 			class="flex flex-col items-center gap-1.5 text-gray-500 transition-colors hover:text-orion-400"
 			aria-label="Ir a beneficios"
 		>
-			<span class="text-[10px] font-semibold tracking-[0.2em] uppercase">Bajar</span>
+			<span class="text-[10px] font-semibold tracking-[0.2em] uppercase"
+				>Bajar</span
+			>
 			<i class="fa-solid fa-chevron-down text-xs animate-bounce"></i>
 		</a>
 	</div>
