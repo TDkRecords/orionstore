@@ -389,17 +389,23 @@
 	<!-- Modal Backdrop -->
 	<div
 		class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-xl animate-fade-in"
-		onclick={closeModal}
 		role="dialog"
 		aria-modal="true"
-		tabindex="-1"
+		aria-label="Galería de {modalProduct.nombre}"
 	>
+		<!-- Overlay Button to close on click outside -->
+		<button
+			type="button"
+			class="absolute inset-0 h-full w-full cursor-default bg-transparent border-0"
+			onclick={closeModal}
+			aria-label="Cerrar modal"
+		></button>
+
 		<!-- Modal Content Box -->
 		<div
-			class="glass-strong relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/10 p-4 shadow-2xl sm:p-6 animate-scale-in"
-			onclick={(e) => e.stopPropagation()}
-			role="document"
-			tabindex="0"
+			class="glass-strong relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/10 p-4 shadow-2xl sm:p-6 animate-scale-in"
+			role="region"
+			aria-label="Detalles y fotos de {modalProduct.nombre}"
 			ontouchstart={handleTouchStart}
 			ontouchend={handleTouchEnd}
 		>
@@ -419,6 +425,7 @@
 					</p>
 				</div>
 				<button
+					type="button"
 					onclick={closeModal}
 					class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-gray-300 transition-all hover:bg-orion-500 hover:text-white active:scale-95"
 					aria-label="Cerrar modal"
@@ -429,7 +436,7 @@
 
 			<!-- Main Image View Area -->
 			<div
-				class="relative flex min-h-65 flex-1 items-center justify-center overflow-hidden rounded-2xl bg-dark-500/70 p-4 sm:min-h-[360px]"
+				class="relative flex min-h-65 flex-1 items-center justify-center overflow-hidden rounded-2xl bg-dark-500/70 p-4 sm:min-h-90"
 			>
 				<img
 					src={modalProduct.imagenes[modalImageIndex]}
