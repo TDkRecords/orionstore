@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+/* ─── Tailwind v4 Theme ─── */
+@theme {
+	--color-orion-50: #FFE5EA;
+	--color-orion-100: #FFB3C0;
+	--color-orion-200: #FF8096;
+	--color-orion-300: #FF4D6C;
+	--color-orion-400: #FF073A;
+	--color-orion-500: #D40630;
+	--color-orion-600: #AA0527;
+	--color-orion-700: #A50213;
+	--color-orion-800: #80041D;
+	--color-orion-900: #2A010A;
+
+	--color-dark-50: #1A1A1A;
+	--color-dark-100: #141414;
+	--color-dark-200: #111111;
+	--color-dark-300: #0D0D0D;
+	--color-dark-400: #0A0A0A;
+	--color-dark-500: #070707;
+	--color-dark-600: #050505;
+
+	--font-sans: 'Inter', sans-serif;
+	--font-display: 'Outfit', sans-serif;
+
+	--animate-float: float 6s ease-in-out infinite;
+	--animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+	--animate-slide-up: slide-up 0.6s ease-out forwards;
+	--animate-slide-down: slide-down 0.4s ease-out forwards;
+	--animate-fade-in: fade-in 0.8s ease-out forwards;
+	--animate-scale-in: scale-in 0.5s ease-out forwards;
+}
+
+/* ─── Base Styles ─── */
+@layer base {
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	body {
+		font-family: var(--font-sans);
+		background-color: var(--color-dark-400);
+		color: #f5f5f5;
+		overflow-x: hidden;
+	}
+
+	::selection {
+		background-color: var(--color-orion-500);
+		color: white;
+	}
+
+	::-webkit-scrollbar {
+		width: 8px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: var(--color-dark-400);
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--color-orion-700);
+		border-radius: 4px;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--color-orion-500);
+	}
+}
+
+/* ─── Custom Utilities ─── */
+@layer utilities {
+	.glass {
+		background: rgba(20, 20, 20, 0.6);
+		backdrop-filter: blur(20px);
+		-webkit-backdrop-filter: blur(20px);
+		border: 1px solid rgba(255, 255, 255, 0.06);
+	}
+
+	.glass-strong {
+		background: rgba(20, 20, 20, 0.85);
+		backdrop-filter: blur(30px);
+		-webkit-backdrop-filter: blur(30px);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.gradient-text {
+		background: linear-gradient(135deg, #FF073A, #D40630, #FF073A);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+
+	.gradient-border {
+		position: relative;
+	}
+
+	.gradient-border::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		padding: 1px;
+		background: linear-gradient(135deg, var(--color-orion-400), transparent, var(--color-orion-600));
+		mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+		mask-composite: exclude;
+		-webkit-mask-composite: xor;
+		pointer-events: none;
+	}
+
+	.text-shadow-glow {
+		text-shadow: 0 0 40px rgba(212, 6, 48, 0.5), 0 0 80px rgba(212, 6, 48, 0.2);
+	}
+
+	.shadow-orion {
+		box-shadow: 0 0 30px rgba(212, 6, 48, 0.15), 0 0 60px rgba(212, 6, 48, 0.05);
+	}
+}
+
+/* ─── Keyframe Animations ─── */
+@keyframes float {
+	0%, 100% { transform: translateY(0px); }
+	50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+	0%, 100% { box-shadow: 0 0 20px rgba(212, 6, 48, 0.3); }
+	50% { box-shadow: 0 0 40px rgba(212, 6, 48, 0.6), 0 0 80px rgba(255, 7, 58, 0.2); }
+}
+
+@keyframes slide-up {
+	from { opacity: 0; transform: translateY(40px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+	from { opacity: 0; transform: translateY(-20px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes scale-in {
+	from { opacity: 0; transform: scale(0.9); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes orbit {
+	from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+	to { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+}
+
+@keyframes shimmer {
+	0% { background-position: -200% center; }
+	100% { background-position: 200% center; }
+}
