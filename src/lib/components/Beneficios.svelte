@@ -10,71 +10,76 @@
 			(entries) => {
 				if (entries[0].isIntersecting) visible = true;
 			},
-			{ threshold: 0.15 },
+			{ threshold: 0.12 },
 		);
 		observer.observe(sectionEl);
 		return () => observer.disconnect();
 	});
 </script>
 
-<section id="beneficios" class="relative py-24 sm:py-32" bind:this={sectionEl}>
+<section
+	id="beneficios"
+	class="relative overflow-hidden py-16 sm:py-28"
+	bind:this={sectionEl}
+>
 	<!-- Background accent -->
 	<div class="pointer-events-none absolute inset-0">
 		<div
-			class="absolute top-0 left-1/2 h-100 w-150 -translate-x-1/2 rounded-full bg-orion-600/5 blur-[120px]"
+			class="absolute top-0 left-1/2 h-80 w-125 -translate-x-1/2 rounded-full bg-orion-600/5 blur-[120px] sm:h-100 sm:w-150"
 		></div>
 	</div>
 
-	<div class="relative z-10 mx-auto max-w-7xl px-6">
+	<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<!-- Header -->
 		<div
-			class="mb-16 text-center {visible
+			class="mb-12 text-center sm:mb-16 {visible
 				? 'animate-slide-up'
 				: 'opacity-0'}"
 		>
 			<span
-				class="mb-4 inline-block text-xs font-semibold tracking-[0.25em] text-orion-400 uppercase"
-				>Beneficios</span
+				class="mb-3 inline-block rounded-full bg-orion-500/10 px-3.5 py-1 text-xs font-semibold tracking-[0.2em] text-orion-400 uppercase sm:mb-4"
 			>
+				Ventajas Exclusivas
+			</span>
 			<h2
-				class="font-display mb-4 text-4xl font-bold text-white sm:text-5xl"
+				class="font-display text-shadow-glow mb-3 text-3xl font-extrabold text-white sm:text-5xl"
 			>
 				{beneficios.titulo}
 			</h2>
-			<p class="mx-auto max-w-xl text-base text-gray-400">
+			<p class="mx-auto max-w-xl px-2 text-sm text-gray-400 sm:text-base">
 				{beneficios.subtitulo}
 			</p>
 		</div>
 
 		<!-- Cards Grid -->
-		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
 			{#each beneficios.items as item, i}
 				<div
-					class="glass gradient-border group relative rounded-2xl p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-orion {visible
+					class="glass gradient-border group relative flex flex-col items-start rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-orion sm:p-7 {visible
 						? 'animate-scale-in'
 						: 'opacity-0'}"
-					style="animation-delay: {0.1 + i * 0.12}s;"
+					style="animation-delay: {0.1 + i * 0.1}s;"
 				>
 					<!-- Icon -->
 					<div
-						class="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-linear-to-br from-orion-500/20 to-orion-700/10 transition-all duration-300 group-hover:from-orion-500/30 group-hover:to-orion-600/20 group-hover:scale-110"
+						class="mb-5 flex h-13 w-13 items-center justify-center rounded-2xl bg-linear-to-br from-orion-500/20 to-orion-700/10 shadow-md shadow-orion-500/10 transition-all duration-300 group-hover:from-orion-500/30 group-hover:to-orion-600/20 group-hover:scale-110"
 					>
 						<i
-							class="{item.icono} text-2xl text-orion-400 transition-colors group-hover:text-orion-300"
+							class="{item.icono} text-xl text-orion-400 transition-colors group-hover:text-orion-300"
 						></i>
 					</div>
 
-					<!-- Text -->
-					<h3 class="mb-3 text-lg font-bold text-white">
+					<!-- Content -->
+					<h3 class="mb-2 text-base font-bold text-white sm:text-lg">
 						{item.titulo}
 					</h3>
-					<p class="text-sm leading-relaxed text-gray-400">
+					<p class="text-xs leading-relaxed text-gray-400 sm:text-sm">
 						{item.descripcion}
 					</p>
 
-					<!-- Hover glow -->
+					<!-- Subtle hover glow -->
 					<div
-						class="pointer-events-none absolute -bottom-1 left-1/2 h-20 w-3/4 -translate-x-1/2 rounded-full bg-orion-500/0 blur-2xl transition-all duration-500 group-hover:bg-orion-500/10"
+						class="pointer-events-none absolute -bottom-1 left-1/2 h-16 w-3/4 -translate-x-1/2 rounded-full bg-orion-500/0 blur-2xl transition-all duration-500 group-hover:bg-orion-500/15"
 					></div>
 				</div>
 			{/each}

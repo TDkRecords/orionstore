@@ -6,6 +6,7 @@
 	import Productos from '$lib/components/Productos.svelte';
 	import Contacto from '$lib/components/Contacto.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import FloatingWhatsapp from '$lib/components/FloatingWhatsapp.svelte';
 </script>
 
 <svelte:head>
@@ -27,3 +28,5 @@
 </main>
 
 <Footer />
+
+<FloatingWhatsapp />
